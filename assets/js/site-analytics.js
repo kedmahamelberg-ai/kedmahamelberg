@@ -19,15 +19,16 @@
     try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : ''; }
     catch { return ''; }
   };
-  function event(name, properties = {}) {
+  const pageLocation = location.origin + location.pathname.replace(/\/index(?:\.html)?$/, '/');
+  function event(name, properties = {}, referrer = document.referrer) {
     if (choice !== 'allow' || !loaded) return;
     window.gtag('event', name, {
-      ...properties, page_location: location.origin + location.pathname,
-      page_title: document.title, page_referrer: cleanUrl(document.referrer)
+      ...properties, page_location: pageLocation,
+      page_title: document.title, page_referrer: cleanUrl(referrer)
     });
   }
-  function load() {
-    if (choice !== 'allow' || loaded) return;
+  function load(referrer = document.referrer) {
+    if (choice !== 'allow' || loaded || navigator.onLine === false || document.visibilityState === 'hidden') return;
     loaded = true;
     window['ga-disable-' + id] = false;
     window.gtag('consent', 'update', {analytics_storage: 'granted'});
@@ -35,14 +36,14 @@
     window.gtag('config', id, {
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
-      page_referrer: cleanUrl(document.referrer)
+      page_location: pageLocation,
+      page_referrer: cleanUrl(referrer)
     });
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.appendChild(script);
-    event('page_view');
+    event('page_view', {}, referrer);
   }
   function clearCookies() {
     const names = document.cookie.split(';').map(c => c.trim().split('=')[0])
@@ -83,6 +84,28 @@
       }
     } catch {}
   });
+  let restoredViewPending = false;
+  function recordVisibleView() {
+    if (navigator.onLine === false || document.visibilityState === 'hidden') return;
+    if (loaded && !restoredViewPending) return;
+    const referrer = restoredViewPending ? '' : document.referrer;
+    restoredViewPending = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved?.choice === 'allow' || saved?.choice === 'deny') choice = saved.choice;
+    } catch {}
+    window['ga-disable-' + id] = choice !== 'allow';
+    if (choice !== 'allow') return;
+    if (loaded) event('page_view', {}, '');
+    else load(referrer);
+  }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    restoredViewPending = true;
+    recordVisibleView();
+  });
+  document.addEventListener('visibilitychange', recordVisibleView);
+  window.addEventListener('online', recordVisibleView);
   window.KHAnalytics = {choose};
-  load();
+  recordVisibleView();
 })();
