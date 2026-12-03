@@ -22,7 +22,7 @@ author_profile: false
   <div class="kh-actions">
     <a
       class="kh-btn kh-btn--dark"
-      href="/assets/files/kedma-hamelberg-cv-2026.pdf"
+      href="{{ site.cv_download | relative_url }}"
       target="_blank"
       rel="noopener noreferrer"
     >

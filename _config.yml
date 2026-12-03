@@ -1,5 +1,6 @@
 url: "https://kedmahamelberg.com"
 baseurl: ""
+cv_download: "/assets/files/kedma-hamelberg-cv-2026.pdf"
 repository: "kedmahamelberg-ai/kedmahamelberg"
 timezone: "Europe/Amsterdam"
 
