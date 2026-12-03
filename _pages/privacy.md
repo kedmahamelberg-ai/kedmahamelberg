@@ -5,11 +5,11 @@ permalink: /privacy/
 author_profile: false
 ---
 
-You can read this website with analytics enabled by default. You can opt out at any time.
+You can read this website without analytics cookies. They are off until you choose to allow them.
 
 I use Google Analytics to measure page visits, downloads
 and clicks on external links. This helps me understand which research and resources
-people find useful. Analytics is enabled by default.
+people find useful. Analytics loads only if you allow it. Use the “Analytics cookies” control in the footer to change your choice at any time.
 
 The site's tracking code excludes email addresses and URL query strings from
 the events it sends. Advertising personalization and Google signals are disabled.
