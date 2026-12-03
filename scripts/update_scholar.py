@@ -95,6 +95,21 @@ def transform(payload: dict) -> dict:
     }
 
 
+def set_record_dates(data: dict, previous: dict) -> None:
+    """Preserve Atom entry dates when a weekly refresh only updates citation counts."""
+    fields = ("title", "authors", "venue", "year", "url")
+    prior = {
+        record.get("url") or record["title"]: record
+        for record in previous.get("publications", [])
+    }
+    for record in data["publications"]:
+        older = prior.get(record.get("url") or record["title"])
+        updated = data["last_updated"]
+        if older and all(older.get(field) == record.get(field) for field in fields):
+            updated = older.get("record_updated_at") or previous.get("last_updated") or updated
+        record["record_updated_at"] = updated
+
+
 def main() -> int:
     api_key = os.environ.get("SERPAPI_KEY", "").strip()
     if not api_key:
@@ -116,6 +131,8 @@ def main() -> int:
         return 0
 
     data = transform(payload)
+    previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else {}
+    set_record_dates(data, previous)
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
