@@ -13,7 +13,7 @@ test('restoring a visible page records once and respects a changed opt-out', () 
   const window = {addEventListener: listen};
   const document = {
     currentScript: {dataset: {measurementId: 'G-TEST'}}, title: 'Research', referrer: 'https://example.org/source?q=private',
-    visibilityState: 'visible', createElement: () => ({}), head: {appendChild() {}},
+    visibilityState: 'visible', cookie:'', createElement: () => ({setAttribute(){},addEventListener(){}}), head: {appendChild() {}}, body:{appendChild(){}}, querySelector(){return null;},
     addEventListener: listen
   };
   vm.runInNewContext(script, {
@@ -43,4 +43,20 @@ test('restoring a visible page records once and respects a changed opt-out', () 
   listeners.get('pageshow')({persisted: true});
   assert.equal(views(), 2);
   assert.equal(window['ga-disable-G-TEST'], true);
+});
+
+test('new visitors choose explicitly; declining never loads Google', () => {
+  const nodes=[],listeners=new Map(),storage=new Map();
+  const document={currentScript:{dataset:{measurementId:'G-TEST'}},title:'Home',referrer:'',visibilityState:'visible',cookie:'',head:{appendChild(n){nodes.push(n)}},body:{appendChild(n){nodes.push(n)}},querySelector(){return null},createElement(){return {setAttribute(){},addEventListener(){},querySelector(){return {focus(){}}}}},addEventListener(n,f){listeners.set(n,f)}};
+  const window={addEventListener(){}};
+  vm.runInNewContext(script,{window,document,navigator:{onLine:true},Date,URL,location:new URL('https://kedmahamelberg.com/'),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});
+  const panel=nodes.find(n=>n.className==='kh-analytics-banner');
+  assert.equal(panel.hidden,false);
+  assert.equal(window.dataLayer.find(c=>c[0]==='consent')[2].analytics_storage,'denied');
+  assert.equal(nodes.some(n=>n.src),false);
+  window.KHAnalytics.choose('deny');
+  assert.equal(panel.hidden,true);assert.equal(nodes.some(n=>n.src),false);
+  window.KHAnalytics.choose('allow');
+  assert.equal(nodes.filter(n=>n.src?.includes('googletagmanager')).length,1);
+  assert.equal(window.dataLayer.filter(c=>c[1]==='page_view').length,1);
 });

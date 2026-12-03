@@ -4,10 +4,10 @@
   const id = document.currentScript?.dataset.measurementId || '';
   if (!/^G-[A-Z0-9]+$/.test(id) || !/^https?:$/.test(location.protocol)) return;
   const key = 'kh-analytics-consent-v1';
-  let choice = 'allow', loaded = false;
+  let choice = null, loaded = false;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved?.choice === 'deny') choice = 'deny';
+    if (saved?.choice === 'allow' || saved?.choice === 'deny') choice = saved.choice;
   } catch {}
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -60,6 +60,8 @@
   function choose(value) {
     choice = value === 'allow' ? 'allow' : 'deny';
     try { localStorage.setItem(key, JSON.stringify({choice, at: Date.now()})); } catch {}
+    panel.hidden = true;
+    window.gtag('consent', 'update', {analytics_storage: choice === 'allow' ? 'granted' : 'denied'});
     if (choice === 'allow') load();
     else {
       window['ga-disable-' + id] = true;
@@ -67,6 +69,16 @@
       if (loaded) location.reload();
     }
   }
+  const panel = document.createElement('section');
+  panel.className = 'kh-analytics-banner';
+  panel.setAttribute('aria-label', 'Analytics cookie choice');
+  panel.hidden = choice !== null;
+  panel.innerHTML = '<p><strong>Another cookie request? We understand.</strong><br>Would it be too much to ask for your help improving this independent website? Analytics cookies show which pages readers find useful. Your choice is optional and you can change it anytime. <a href="/privacy/">Privacy details</a></p><div><button type="button" data-kh-choice="allow">Allow analytics cookies</button><button type="button" data-kh-choice="deny">Continue without cookies</button></div>';
+  document.body.appendChild(panel);
+  const settings = document.createElement('button');
+  settings.type = 'button'; settings.className = 'kh-analytics-settings'; settings.textContent = 'Analytics cookies';
+  settings.addEventListener('click', () => { panel.hidden = false; panel.querySelector('button').focus(); });
+  (document.querySelector('footer') || document.body).appendChild(settings);
   document.addEventListener('click', e => {
     const button = e.target.closest('[data-kh-choice]');
     if (button) { choose(button.dataset.khChoice); return; }
