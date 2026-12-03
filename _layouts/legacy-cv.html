@@ -1,0 +1,13 @@
+{% assign target = page.cv_target | default: site.cv_download | absolute_url -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kedma Hamelberg’s current CV</title>
+  <link rel="canonical" href="{{ target | escape }}">
+  <meta http-equiv="refresh" content="0;url={{ target | escape }}">
+</head>
+<body>
+  <p><a href="{{ target | escape }}">Open Kedma Hamelberg’s current CV</a>.</p>
+</body>
+</html>
