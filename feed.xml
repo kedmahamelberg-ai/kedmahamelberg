@@ -1,0 +1,38 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+search: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>{{ '/feed.xml' | absolute_url | xml_escape }}</id>
+  <title>{{ site.title | xml_escape }} — Research publications</title>
+  <author><name>{{ site.author.name | xml_escape }}</name></author>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <link rel="self" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url | xml_escape }}"/>
+  <link rel="alternate" type="text/html" href="{{ '/posts/' | absolute_url | xml_escape }}"/>
+  {% assign by_year = site.data.scholar.publications | group_by: "year" | sort: "name" | reverse %}
+  {% for group in by_year %}{% for paper in group.items %}
+{% assign scheme = paper.url | slice: 0, 8 %}
+  {% assign anchor = paper.title | slugify | prepend: '/posts/#paper-' | absolute_url %}
+  <entry>
+    <id>{{ paper.url | default: anchor | xml_escape }}</id>
+    <title>{{ paper.title | xml_escape }}</title>
+    <updated>{{ paper.record_updated_at | default: site.data.scholar.last_updated | date_to_xmlschema }}</updated>
+    <link rel="alternate" href="{{ anchor | xml_escape }}"/>
+    {% if scheme == 'https://' %}<link rel="related" href="{{ paper.url | xml_escape }}"/>{% endif %}
+    <summary>{{ paper.authors | xml_escape }}{% if paper.venue != empty %} · {{ paper.venue | xml_escape }}{% endif %}</summary>
+  </entry>
+  {% endfor %}{% endfor %}
+  {% for post in site.posts limit: 20 %}
+  <entry>
+    <id>{{ post.url | absolute_url | xml_escape }}</id>
+    <title>{{ post.title | xml_escape }}</title>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <link rel="alternate" href="{{ post.url | absolute_url | xml_escape }}"/>
+    <summary>{{ post.excerpt | strip_html | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>
