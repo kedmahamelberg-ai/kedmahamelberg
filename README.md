@@ -12,4 +12,4 @@ The site brings together work at the intersection of decision intelligence, digi
 
 **Teaching and impact:** it connects scholarly inquiry with executive learning, public explanation and practical tools for organisations and society.
 
-Related public projects include the [AI Empowerment Observatory](https://observatory.hamelberg-ai.com/), [The Brief](https://brief.hamelberg-ai.com/) and the [European Security Monitor](https://monitor.hamelberg-ai.com/).
+Related public projects include the [AI Empowerment Observatory](https://observatory.hamelberg-ai.com/), [The Brief](https://brief.hamelberg-ai.com/) and the [European AI Security Monitor](https://monitor.hamelberg-ai.com/).

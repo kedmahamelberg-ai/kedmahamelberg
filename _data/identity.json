@@ -83,7 +83,7 @@
   {
     "@type": "WebSite",
     "@id": "https://monitor.hamelberg-ai.com/#website",
-    "name": "European Security Monitor",
+    "name": "European AI Security Monitor",
     "url": "https://monitor.hamelberg-ai.com/",
     "creator": {
       "@id": "https://kedmahamelberg.com/#person"

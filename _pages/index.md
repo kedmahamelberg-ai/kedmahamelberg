@@ -4,7 +4,7 @@ title: "Kedma Hamelberg, PhD | Applied AI & Decision Intelligence"
 permalink: /
 classes: wide
 author_profile: false
-excerpt: "Kedma Hamelberg, PhD — Applied AI researcher and creator of the AI Empowerment Observatory, The Brief and European Security Monitor. Explore her research, teaching and projects."
+excerpt: "Kedma Hamelberg, PhD — Applied AI researcher and creator of the AI Empowerment Observatory, The Brief and European AI Security Monitor. Explore her research, teaching and projects."
 header:
   og_image: "/assets/images/KedmaHamelberg1092-a.jpg"
 ---
@@ -31,7 +31,7 @@ header:
       <span><strong>30M+</strong> social-media posts across projects</span>
       <span><strong>JPP&amp;M</strong> peer-reviewed research</span>
       <span><strong>4.9/5</strong> Applied AI teaching</span>
-      <span><strong>AI Observatory · The Brief · European Monitor</strong><br>Founder &amp; developer</span>
+      <span><strong>AI Observatory · The Brief · EAISM</strong><br>Founder &amp; developer</span>
     </div>
   </div>
 
@@ -90,7 +90,7 @@ header:
   </div>
 </section>
 
-<section class="kh-section" aria-labelledby="public-projects"><h2 id="public-projects">Public research by Kedma Hamelberg</h2><p>I created and developed three connected projects. Choose the evidence that matches your question:</p><div class="kh-card-grid kh-card-grid--3"><article class="kh-card"><h3>European Security Monitor</h3><p>Study European security narratives, government communications and audience responses around defence, sovereignty, civil protection and information influence. Explore recorded sources and the limits of the sample.</p><a href="https://monitor.hamelberg-ai.com/research.html">European security research and methods →</a></article><article class="kh-card"><h3>AI Empowerment Observatory</h3><p>Examine how AI developments affect human capability, creativity, autonomy, rights and control. Follow weekly evidence and unique developments.</p><a href="https://observatory.hamelberg-ai.com/methodology/">AI and human empowerment evidence →</a></article><article class="kh-card"><h3>The Brief</h3><p>Read accessible AI news and research summaries with original sources, dates and limitations, including AI governance, work, education and creativity.</p><a href="https://brief.hamelberg-ai.com/">AI news and research explained →</a></article></div></section>
+<section class="kh-section" aria-labelledby="public-projects"><h2 id="public-projects">Public research by Kedma Hamelberg</h2><p>I created and developed three connected projects. Choose the evidence that matches your question:</p><div class="kh-card-grid kh-card-grid--3"><article class="kh-card"><h3>European AI Security Monitor</h3><p>Study European security narratives, government communications and audience responses around defence, sovereignty, civil protection and information influence. Explore recorded sources and the limits of the sample.</p><a href="https://monitor.hamelberg-ai.com/research.html">European security research and methods →</a></article><article class="kh-card"><h3>AI Empowerment Observatory</h3><p>Examine how AI developments affect human capability, creativity, autonomy, rights and control. Follow weekly evidence and unique developments.</p><a href="https://observatory.hamelberg-ai.com/methodology/">AI and human empowerment evidence →</a></article><article class="kh-card"><h3>The Brief</h3><p>Read accessible AI news and research summaries with original sources, dates and limitations, including AI governance, work, education and creativity.</p><a href="https://brief.hamelberg-ai.com/">AI news and research explained →</a></article></div></section>
 <section class="kh-section kh-section--soft">
   <div class="kh-section__heading">
     <p class="kh-kicker">Research programmes</p>
@@ -202,10 +202,10 @@ header:
 <section class="kh-section kh-section--soft" aria-labelledby="monitor-heading">
   <div class="kh-section__heading">
     <p class="kh-kicker">Defence · sovereignty · information influence</p>
-    <h2 id="monitor-heading">European Security Monitor</h2>
+    <h2 id="monitor-heading">European AI Security Monitor</h2>
   </div>
   <p>A public research dashboard exploring security narratives in European video content: the topics being discussed, how messages are delivered, audience responses and observed engagement. AI classifications are supported by saved English transcripts and a sample of human reviews.</p>
-<iframe src="https://monitor.hamelberg-ai.com/radar.html" title="European Security Monitor: animated weekly data map" loading="lazy" style="display:block;width:100%;height:390px;border:0;border-radius:16px;background:#030607;margin:24px 0"></iframe>
+<iframe src="https://monitor.hamelberg-ai.com/radar.html" title="European AI Security Monitor: animated weekly data map" loading="lazy" style="display:block;width:100%;height:390px;border:0;border-radius:16px;background:#030607;margin:24px 0"></iframe>
   <div class="kh-actions"><a class="kh-btn kh-btn--primary" href="https://monitor.hamelberg-ai.com/">Explore the Monitor ↗</a><a class="kh-btn kh-btn--outline" href="https://monitor.hamelberg-ai.com/#methodology">Read the methods ↗</a></div>
 </section>
 
@@ -330,7 +330,7 @@ header:
 
 ## Projects I created and developed
 
-Explore the story behind the [AI Empowerment Observatory](/ai-empowerment-observatory/), [The Brief](/the-brief/) and the [European Security Monitor](https://monitor.hamelberg-ai.com/), including their purpose and interfaces.
+Explore the story behind the [AI Empowerment Observatory](/ai-empowerment-observatory/), [The Brief](/the-brief/) and the [European AI Security Monitor](https://monitor.hamelberg-ai.com/), including their purpose and interfaces.
 
 
 

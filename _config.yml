@@ -66,7 +66,7 @@ author:
     - label: "The Brief"
       icon: "fas fa-fw fa-newspaper"
       url: "https://brief.hamelberg-ai.com/"
-    - label: "European Security Monitor"
+    - label: "European AI Security Monitor"
       icon: "fas fa-fw fa-globe-europe"
       url: "https://monitor.hamelberg-ai.com/"
 
@@ -84,7 +84,7 @@ footer:
     - label: "The Brief"
       icon: "fas fa-fw fa-newspaper"
       url: "https://brief.hamelberg-ai.com/"
-    - label: "European Security Monitor"
+    - label: "European AI Security Monitor"
       icon: "fas fa-fw fa-globe-europe"
       url: "https://monitor.hamelberg-ai.com/"
     - label: "Privacy"
