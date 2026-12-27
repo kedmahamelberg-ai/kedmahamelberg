@@ -74,7 +74,7 @@ header:
         of narrative and market change, often before it becomes visible in
         surveys, CRM, sales, or other structured data.
       </p>
-      <a href="/research/">Explore the research →</a>
+      <a href="/posts/">Browse research publications →</a>
     </article>
 
     <article class="kh-card">

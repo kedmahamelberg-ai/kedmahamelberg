@@ -291,7 +291,7 @@ header:
     >
       Start a conversation
     </a>
-    <a class="kh-btn kh-btn--ghost" href="/cv/">View CV</a>
+    <a class="kh-btn kh-btn--ghost" href="{{ site.cv_download | relative_url }}">Download CV (PDF) ↓</a>
   </div>
 </section>
 

@@ -1,0 +1,21 @@
+name: Check search indexing
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/jekyll-build-pages@v1
+      - name: Check the published URLs, old CV links and publication feed
+        run: python3 -m unittest discover -s _tests -v
