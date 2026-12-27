@@ -131,6 +131,9 @@ def main() -> int:
         return 0
 
     data = transform(payload)
+    if not data["publications"] or any(not (paper["title"] or "").strip() for paper in data["publications"]):
+        print("Incomplete publication list. Keeping the last working archive and Atom feed.")
+        return 0
     previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else {}
     set_record_dates(data, previous)
 

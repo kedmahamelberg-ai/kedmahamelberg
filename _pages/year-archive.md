@@ -2,11 +2,16 @@
 layout: single
 title: "Research publications"
 permalink: /posts/
-excerpt: "Papers and doctoral research by Kedma Hamelberg and co-authors, with publication details and links, organised by year."
+excerpt: "Kedma Hamelberg’s papers and dissertation on CEO communication during war, brand decisions about inclusion and the role of emojis in sustainability messages."
+last_modified_at: 2026-12-27
 author_profile: false
 ---
 
-Browse the papers, conference work and dissertation listed on my [Google Scholar profile]({{ site.data.scholar.profile_url | escape }}). Each entry links to its publication record. [Subscribe to the feed]({{ '/feed.xml' | relative_url }}) for updates.
+Who speaks for a company during a crisis, and how does that choice affect what people do next? In [Finding the Right Voice](https://doi.org/10.1177/07439156241230910), my co-authors and I analysed 236,119 tweets about the Russia–Ukraine war. Messages from CEOs drew more engagement than messages from brand accounts. In an experiment with 608 participants, we also tested how the choice of spokesperson affected support for campaigns to help US citizens or Ukrainian civilians.
+
+My dissertation, [Voices in Action](https://dare.uva.nl/id/aaef5c5d-409b-4dd1-b508-75292b44bae4), brings that work together with studies of how consumers respond to brands’ decisions about inclusion and how emojis shape responses to sustainability messages. [Read a summary of the three studies](/defense/).
+
+The records below link to [Google Scholar]({{ site.data.scholar.profile_url | escape }}). [Subscribe to publication updates]({{ '/feed.xml' | relative_url }}).
 
 {% assign by_year = site.data.scholar.publications | group_by: "year" | sort: "name" | reverse %}
 {% for group in by_year %}
