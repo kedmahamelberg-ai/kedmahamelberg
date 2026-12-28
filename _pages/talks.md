@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Talks & Training"
+title: "Applied AI workshops and executive briefings | Kedma Hamelberg"
 permalink: /talks/
 classes: wide
 author_profile: false
@@ -13,17 +13,18 @@ header:
 
 <section class="kh-page-hero kh-page-hero--talks">
   <p class="kh-kicker">Talks · workshops · executive learning</p>
-  <h1>Make AI relevant to the decisions your people actually make.</h1>
+  <h1>Applied AI workshops and executive briefings</h1>
   <p>
-    Every session can be adapted to your sector, audience, data, and strategic
-    questions, from an inspirational keynote to a hands-on workshop built around
-    your own use cases.
+    Executive teams can use a briefing to identify where AI changes a decision
+    and who should oversee it. In a hands-on workshop, teams can bring a use case,
+    define what a good result looks like, and plan how to check the output.
+    To enquire, share your audience, the decision you are working on, and your preferred dates.
   </p>
 
   <div class="kh-actions">
     <a
       class="kh-btn kh-btn--primary"
-      href="mailto:kedma@hamelberg-ai.com?subject=Book%20an%20AI%20talk%20or%20workshop"
+      data-analytics="workshop-enquiry" href="mailto:kedma@hamelberg-ai.com?subject=Book%20an%20AI%20talk%20or%20workshop"
     >
       Design a session together
     </a>
@@ -221,7 +222,7 @@ header:
 
   <a
     class="kh-btn kh-btn--primary"
-    href="mailto:kedma@hamelberg-ai.com?subject=AI%20talk%20or%20training%20request"
+    data-analytics="workshop-enquiry" href="mailto:kedma@hamelberg-ai.com?subject=AI%20talk%20or%20training%20request"
   >
     Design a session together
   </a>
