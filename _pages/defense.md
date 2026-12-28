@@ -4,7 +4,7 @@ title: "PhD in Digital Marketing & Applied AI | University of Amsterdam"
 permalink: /defense/
 classes: "wide kh-defense-page"
 author_profile: false
-excerpt: "Kedma Hamelberg’s PhD defense at the University of Amsterdam: Voices in Action, research and photographs."
+excerpt: "Kedma Hamelberg defended Voices in Action at the University of Amsterdam on 30 June 2026. Explore the research on corporate messaging during crises and request the dissertation."
 header:
   og_image_alt: "Kedma Hamelberg presenting her doctoral research at the University of Amsterdam Agnietenkapel"
   og_image: "/assets/images/defense/04-podium-with-slide.jpg"
@@ -23,6 +23,7 @@ header:
     </p>
 
     <p>
+      I defended <em>Voices in Action</em> at the University of Amsterdam on 30 June 2026.
       The dissertation examined how organizations communicate during
       high-stakes societal moments, and how those messages shape public
       engagement and action. It combined large-scale computational analysis

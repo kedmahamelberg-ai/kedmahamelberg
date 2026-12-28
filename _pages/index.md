@@ -206,7 +206,7 @@ header:
   </div>
   <p>A public research dashboard exploring security narratives in European video content: the topics being discussed, how messages are delivered, audience responses and observed engagement. AI classifications are supported by saved English transcripts and a sample of human reviews.</p>
 <iframe src="https://monitor.hamelberg-ai.com/radar.html" title="European AI Security Monitor: animated weekly data map" loading="lazy" style="display:block;width:100%;height:390px;border:0;border-radius:16px;background:#030607;margin:24px 0"></iframe>
-  <div class="kh-actions"><a class="kh-btn kh-btn--primary" href="https://monitor.hamelberg-ai.com/">Explore the Monitor ↗</a><a class="kh-btn kh-btn--outline" href="https://monitor.hamelberg-ai.com/#methodology">Read the methods ↗</a></div>
+  <div class="kh-actions"><a class="kh-btn kh-btn--primary" href="https://monitor.hamelberg-ai.com/#weekly-finding">Read the weekly Monitor finding ↗</a><a class="kh-btn kh-btn--outline" href="https://monitor.hamelberg-ai.com/#methodology">Read the methods ↗</a></div>
 </section>
 
 <section class="kh-section">

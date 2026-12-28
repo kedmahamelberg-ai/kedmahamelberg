@@ -17,7 +17,7 @@ test('restoring a visible page records once and respects a changed opt-out', () 
     addEventListener: listen
   };
   vm.runInNewContext(script, {
-    navigator, window, document, URL, location: new URL('https://kedmahamelberg.com/research/index'),
+    navigator, window, document, URL, location: new URL('https://kedmahamelberg.com/research/index?utm_source=newsletter&email=private'),
     localStorage: {getItem: () => JSON.stringify({choice})}
   });
   const views = () => window.dataLayer.filter(call => call[1] === 'page_view').length;
@@ -37,7 +37,9 @@ test('restoring a visible page records once and respects a changed opt-out', () 
   const [initial, restored] = window.dataLayer.filter(call => call[1] === 'page_view');
   assert.equal(initial[2].page_location, 'https://kedmahamelberg.com/research/');
   assert.equal(restored[2].page_location, initial[2].page_location);
-  assert.equal(initial[2].page_referrer, 'https://example.org/source');
+  assert.equal(initial[2].page_referrer, 'https://example.org');
+  assert.equal(initial[2].campaign_source, 'newsletter');
+  assert.equal(restored[2].campaign_source, undefined);
   assert.equal(restored[2].page_referrer, '');
   choice = 'deny';
   listeners.get('pageshow')({persisted: true});

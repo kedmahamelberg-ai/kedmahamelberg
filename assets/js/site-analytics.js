@@ -16,14 +16,26 @@
     ad_user_data: 'denied', ad_personalization: 'denied'
   });
   const cleanUrl = value => {
-    try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : ''; }
+    try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.origin : ''; }
     catch { return ''; }
   };
+  let restoredArrival = false;
+  function campaignFields() {
+    const fields = {};
+    if (restoredArrival || !location.search) return fields;
+    const query = new URL(location.origin + '/' + location.search).searchParams;
+    for (const [key, field] of [['utm_source', 'campaign_source'], ['utm_medium', 'campaign_medium'],
+                                ['utm_campaign', 'campaign_name'], ['utm_content', 'campaign_content']]) {
+      const value = query.get(key);
+      if (value && /^[a-z0-9][a-z0-9_.-]{0,79}$/i.test(value)) fields[field] = value;
+    }
+    return fields;
+  }
   const pageLocation = location.origin + location.pathname.replace(/\/index(?:\.html)?$/, '/');
   function event(name, properties = {}, referrer = document.referrer) {
     if (choice !== 'allow' || !loaded) return;
     window.gtag('event', name, {
-      ...properties, page_location: pageLocation,
+      ...properties, ...campaignFields(), page_location: pageLocation,
       page_title: document.title, page_referrer: cleanUrl(referrer)
     });
   }
@@ -37,7 +49,7 @@
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: pageLocation,
-      page_referrer: cleanUrl(referrer)
+      page_referrer: ''
     });
     const script = document.createElement('script');
     script.async = true;
@@ -85,7 +97,11 @@
     const link = e.target.closest('a[href]');
     if (!link || choice !== 'allow') return;
     const raw = link.getAttribute('href');
-    if (raw.startsWith('mailto:')) { event('contact_click'); return; }
+    if (raw.startsWith('mailto:')) {
+      event('contact_click');
+      if (link.dataset.analytics === 'workshop-enquiry') event('workshop_enquiry_click');
+      return;
+    }
     try {
       const url = new URL(raw, location.href);
       if (!/^https?:$/.test(url.protocol)) return;
@@ -113,6 +129,7 @@
   }
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    restoredArrival = true;
     restoredViewPending = true;
     recordVisibleView();
   });
